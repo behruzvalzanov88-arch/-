@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Bloom | Luxury Flower Boutique</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <i class="fa-solid fa-crown"></i>
+            <span class="preloader-text">Royal Bloom</span>
+            <div class="preloader-bar">
+                <div class="preloader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-crown"></i>
+                <span>Royal Bloom</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Главная</a></li>
+                <li><a href="#collection" class="nav-link">Каталог</a></li>
+                <li><a href="#about" class="nav-link">О нас</a></li>
+                <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+                <li><a href="#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="nav-btn search-btn" onclick="toggleSearch()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="nav-btn wishlist-btn" onclick="toggleWishlist()">
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </button>
+                <button class="nav-btn cart-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <button class="close-search" onclick="toggleSearch()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <input type="text" class="search-input" placeholder="Поиск цветов..." id="searchInput">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Ваша корзина</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>Корзина пуста</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span class="total-price" id="cartTotal">0 сум</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">
+                Оформить заказ <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay" onclick="closeAllSidebars()"></div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-header">
+            <h3><i class="fa-solid fa-heart"></i> Избранное</h3>
+            <button class="close-wishlist" onclick="toggleWishlist()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="wishlist-items" id="wishlistItems">
+            <div class="empty-wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <p>Список желаний пуст</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-image"></div>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Премиум бутик цветов</div>
+            <h1 class="hero-title">
+                <span class="line">Создаём</span>
+                <span class="line highlight">эмоции</span>
+                <span class="line">из цветов</span>
+            </h1>
+            <p class="hero-description">
+                Эксклюзивные букеты от мастеров флористики с доставкой по городу
+            </p>
+            <div class="hero-buttons">
+                <a href="#collection" class="btn btn-primary">
+                    <span>Смотреть каталог</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Связаться</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-indicator">
+                <span>Листайте вниз</span>
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h4>Быстрая доставка</h4>
+                    <p>Доставка за 2 часа по городу</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h4>Премиум качество</h4>
+                    <p>Только свежие цветы премиум-класса</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h4>Индивидуальный дизайн</h4>
+                    <p>Создадим уникальный букет под вас</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h4>Подарочная упаковка</h4>
+                    <p>Бесплатная упаковка к каждому букету</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection" id="collection">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Наша коллекция</span>
+                <h2 class="section-title">Эксклюзивные букеты</h2>
+                <p class="section-description">Каждый букет — произведение искусства, созданное с любовью и вниманием к деталям</p>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="roses">Розы</button>
+                <button class="filter-btn" data-filter="mixed">Микс</button>
+                <button class="filter-btn" data-filter="premium">Премиум</button>
+                <button class="filter-btn" data-filter="mono">Монобукеты</button>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be inserted by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-bg"></div>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <div class="about-image main-image">
+                        <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?w=600&h=800&fit=crop" alt="Flower arrangement">
+                    </div>
+                    <div class="about-image secondary-image">
+                        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=400&h=500&fit=crop" alt="Florist at work">
+                    </div>
+                    <div class="experience-badge">
+                        <span class="years">15+</span>
+                        <span class="text">лет опыта</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-subtitle">О нас</span>
+                    <h2 class="section-title">Искусство флористики<br>с 2009 года</h2>
+                    <p class="about-text">
+                        Royal Bloom — это не просто цветочный магазин. Это место, где рождаются эмоции, 
+                        где каждый букет рассказывает свою историю. Мы работаем только с лучшими 
+                        поставщиками из Эквадора, Колумбии и Нидерландов.
+                    </p>
+                    <p class="about-text">
+                        Наши флористы — настоящие художники с многолетним опытом, которые вкладывают 
+                        душу в каждую композицию. Доверьте нам свои чувства — мы передадим их через цветы.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-count="50000">0</span>
+                            <span class="stat-label">Букетов создано</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-count="15000">0</span>
+                            <span class="stat-label">Счастливых клиентов</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-count="98">0</span>
+                            <span class="stat-label">% положительных отзывов</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Отзывы</span>
+                <h2 class="section-title">Что говорят клиенты</h2>
+            </div>
+            
+            <div class="reviews-slider">
+                <div class="reviews-track" id="reviewsTrack">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Самые красивые цветы, которые я когда-либо покупал. Букет просто взорвал инстаграм моей девушки!"</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Алишер">
+                            <div>
+                                <span class="name">Алишер</span>
+                                <span class="date">2 дня назад</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Доставка за час, цветы свежие как будто только срезанные. Отдельное спасибо за упаковку!"</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Сабина">
+                            <div>
+                                <span class="name">Сабина</span>
+                                <span class="date">5 дней назад</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Заказывала букет на свадьбу. Флористы учли все пожелания, цветовая гамма идеально подошла к декору."</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Мариям">
+                            <div>
+                                <span class="name">Мариям</span>
+                                <span class="date">1 неделю назад</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Постоянный клиент уже 3 года. Ни разу не подвели! Цены соответствуют качеству на 100%."</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="Дмитрий">
+                            <div>
+                                <span class="name">Дмитрий</span>
+                                <span class="date">2 недели назад</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reviews-nav">
+                    <button class="review-nav-btn prev" onclick="moveReviews(-1)">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div class="reviews-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="review-nav-btn next" onclick="moveReviews(1)">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-subtitle">Свяжитесь с нами</span>
+                    <h2 class="section-title">Закажите свой<br>идеальный букет</h2>
+                    <p class="contact-description">
+                        Оставьте заявку и наш флорист свяжется с вами для обсуждения деталей
+                    </p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <span class="label">Адрес</span>
+                                <span class="value">ул. Амира Темура, 12, Ташкент</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <span class="label">Телефон</span>
+                                <span class="value">+998 (90) 123-45-67</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span class="label">Email</span>
+                                <span class="value">hello@royalbloom.uz</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <span class="label">Режим работы</span>
+                                <span class="value">Ежедневно 9:00 - 21:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Ваше имя</label>
+                                <input type="text" id="name" name="name" required placeholder="Введите имя">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+998 __ ___ __ __">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="occasion">Повод</label>
+                            <select id="occasion" name="occasion" required>
+                                <option value="">Выберите повод</option>
+                                <option value="birthday">День рождения</option>
+                                <option value="anniversary">Годовщина</option>
+                                <option value="wedding">Свадьба</option>
+                                <option value="date">Свидание</option>
+                                <option value="corporate">Корпоративный</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Пожелания</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Опишите желаемый букет, цветовую гамму, бюджет..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Отправить заявку</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Royal Bloom</span>
+                    </a>
+                    <p class="footer-description">
+                        Премиум бутик цветов в Ташкенте. Создаём эмоции из цветов с 2009 года.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#collection">Каталог</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href="#">Свадебная флористика</a></li>
+                        <li><a href="#">Корпоративные букеты</a></li>
+                        <li><a href="#">Оформление мероприятий</a></li>
+                        <li><a href="#">Подписка на цветы</a></li>
+                        <li><a href="#">Доставка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot"></i> ул. Амира Темура, 12</li>
+                        <li><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@royalbloom.uz</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Royal Bloom. Все права защищены.</p>
+                <p>Создано с <i class="fa-solid fa-heart"></i> для вас</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeQuickView()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <span class="modal-category" id="modalCategory"></span>
+                    <h3 class="modal-title" id="modalTitle"></h3>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="modalAddToCart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            Добавить в корзину
+                        </button>
+                        <button class="btn btn-wishlist" id="modalAddToWishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content checkout-content">
+            <button class="modal-close" onclick="closeCheckout()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="checkout-header">
+                <h2>Оформление заказа</h2>
+            </div>
+            <div class="checkout-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="checkoutName">Имя получателя</label>
+                        <input type="text" id="checkoutName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutPhone">Телефон</label>
+                        <input type="tel" id="checkoutPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutAddress">Адрес доставки</label>
+                        <textarea id="checkoutAddress" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutDate">Дата доставки</label>
+                        <input type="date" id="checkoutDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutTime">Время доставки</label>
+                        <select id="checkoutTime" required>
+                            <option value="09:00-12:00">09:00 - 12:00</option>
+                            <option value="12:00-15:00">12:00 - 15:00</option>
+                            <option value="15:00-18:00">15:00 - 18:00</option>
+                            <option value="18:00-21:00">18:00 - 21:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutComment">Комментарий к заказу</label>
+                        <textarea id="checkoutComment" rows="2" placeholder="Код домофона, этаж, пожелания..."></textarea>
+                    </div>
+                    <div class="checkout-summary">
+                        <div class="summary-row">
+                            <span>Товары:</span>
+                            <span id="checkoutItemsCount">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Доставка:</span>
+                            <span>Бесплатно</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Итого:</span>
+                            <span id="checkoutTotal">0 сум</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full btn-large">
+                        Подтвердить заказ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
